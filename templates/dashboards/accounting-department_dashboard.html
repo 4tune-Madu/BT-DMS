@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Dashboard — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --cream: #f5f3ef; --ink: #111110; --ink-soft: #3a3a38; --ink-muted: #7a7a76;
+            --border: #e2dfd8; --btn-bg: #111110; --btn-text: #faf9f6;
+            --glass-bg: rgba(255,255,255,0.42); --glass-border: rgba(255,255,255,0.75);
+        }
+        html, body { min-height: 100%; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+        body::after { content: ''; position: fixed; top: -10%; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+        .page { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 52px 32px 80px; }
+
+        .topbar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 52px; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+        .brand-name { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 300; font-style: italic; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+        .page-title { font-family: 'Fraunces', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 300; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
+        .page-title em { font-style: italic; color: var(--ink-muted); }
+
+        .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+        /* Bell */
+        .notif-btn {
+            position: relative; width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; color: var(--ink-soft);
+            transition: background 0.2s, transform 0.2s; flex-shrink: 0;
+        }
+        .notif-btn:hover { background: rgba(255,255,255,0.75); transform: translateY(-1px); }
+        .notif-btn i { font-size: 18px; }
+        .notif-badge {
+            position: absolute; top: -3px; right: -3px;
+            min-width: 18px; height: 18px;
+            background: #5a8a5a; color: #fff;
+            border-radius: 100px; border: 2px solid var(--cream);
+            font-size: 10px; font-weight: 500;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 4px; line-height: 1;
+        }
+
+        .user-pill { display: inline-flex; align-items: center; gap: 9px; background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(10px); border-radius: 100px; padding: 8px 16px 8px 10px; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+        .user-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.7); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+        .user-avatar i { font-size: 13px; color: var(--ink-muted); }
+
+        .section-label { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+
+        .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
+
+        .action-card { background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 20px; padding: 28px 28px 24px; display: flex; align-items: flex-start; gap: 18px; text-decoration: none; color: inherit; transition: background 0.22s, transform 0.22s, border-color 0.22s; }
+        .action-card:hover { background: rgba(255,255,255,0.62); border-color: rgba(255,255,255,0.92); transform: translateY(-3px); }
+
+        .action-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.6); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .action-icon i { font-size: 20px; color: var(--ink-soft); }
+
+        .action-content { flex: 1; }
+        .action-title { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 400; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 5px; }
+        .action-desc { font-size: 12.5px; font-weight: 300; color: var(--ink-muted); line-height: 1.55; }
+
+        .action-arrow { font-size: 16px; color: var(--ink-muted); margin-top: 2px; flex-shrink: 0; opacity: 0; transition: opacity 0.2s, transform 0.2s; }
+        .action-card:hover .action-arrow { opacity: 1; transform: translateX(3px); }
+
+        #notification-toast{
+            position:fixed;
+            top:20px;
+            right:20px;
+            background:#2563eb;
+            color:white;
+            padding:15px;
+            border-radius:8px;
+            display:none;
+            z-index:9999;
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 580px) {
+            .page { padding: 36px 18px 60px; }
+            .topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .action-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <div>
+            <span class="brand-name">BT Tech LTD</span>
+            <h1 class="page-title">Accounting <em>Dashboard</em></h1>
+        </div>
+
+        <div class="topbar-right">
+            <a href="{% url 'notifications' %}" class="notif-btn" aria-label="Notifications">
+                <i class="ti ti-bell" aria-hidden="true"></i>
+                {% if notification_count %}
+                    <span class="notif-badge">{{ notification_count }}</span>
+                {% endif %}
+            </a>
+            <div class="user-pill">
+                <div class="user-avatar">
+                    <i class="ti ti-user" aria-hidden="true"></i>
+                </div>
+                {{ request.user.email }}
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-toast"></div>
+
+    <p class="section-label">Quick Actions</p>
+
+    <div class="action-grid">
+        <a href="{% url 'create-ticket' %}" class="action-card">
+            <div class="action-icon"><i class="ti ti-plus" aria-hidden="true"></i></div>
+            <div class="action-content">
+                <p class="action-title">Create IT Ticket</p>
+                <p class="action-desc">Report an issue or request IT support for your team</p>
+            </div>
+            <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'my-tickets' %}" class="action-card">
+            <div class="action-icon"><i class="ti ti-list-check" aria-hidden="true"></i></div>
+            <div class="action-content">
+                <p class="action-title">My Tickets</p>
+                <p class="action-desc">Track the status of your submitted IT requests</p>
+            </div>
+            <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+        </a>
+    </div>
+
+</div>
+<script>
+
+const socket = new WebSocket(
+    (window.location.protocol === "https:" ? "wss://" : "ws://") +
+    window.location.host +
+    "/ws/notifications/"
+);
+
+socket.onopen = function () {
+    console.log("✅ WebSocket CONNECTED");
+};
+
+socket.onerror = function (e) {
+    console.log("❌ WebSocket ERROR", e);
+};
+
+socket.onclose = function () {
+    console.log("⚠️ WebSocket CLOSED");
+};
+
+socket.onmessage = function(e){
+
+    console.log("📩 MESSAGE RECEIVED:", e.data);
+
+    const data = JSON.parse(e.data);
+
+    const toast = document.getElementById('notification-toast');
+
+    toast.innerHTML =
+        `<strong>${data.title}</strong><br>${data.message}`;
+
+    toast.style.display = 'block';
+
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 5000);
+};
+
+</script>
+</body>
+</html>

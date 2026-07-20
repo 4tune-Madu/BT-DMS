@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Category — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --cream: #f5f3ef; --ink: #111110; --ink-soft: #3a3a38; --ink-muted: #7a7a76;
+            --border: #e2dfd8; --border-focus: #a8a49c; --btn-bg: #111110; --btn-text: #faf9f6;
+            --glass-bg: rgba(255,255,255,0.42); --glass-border: rgba(255,255,255,0.75);
+        }
+        html, body { min-height: 100%; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+        body::after { content: ''; position: fixed; top: -10%; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+        .page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 24px 80px; }
+
+        .header { text-align: center; margin-bottom: 36px; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+        .brand-name { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 300; font-style: italic; color: var(--ink-muted); display: block; margin-bottom: 10px; }
+        .page-title { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 300; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
+        .page-title em { font-style: italic; color: var(--ink-muted); }
+
+        .form-card { width: 100%; max-width: 420px; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(18px); border-radius: 24px; padding: 36px 36px 32px; opacity: 0; animation: fadeUp 0.6s ease 0.25s forwards; }
+
+        .django-form p { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+        .django-form p:last-of-type { margin-bottom: 0; }
+        .django-form label { font-size: 11.5px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.04em; text-transform: uppercase; }
+        .django-form input[type="text"], .django-form select, .django-form textarea { background: rgba(255,255,255,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: var(--ink); outline: none; transition: border-color 0.2s, background 0.2s; width: 100%; }
+        .django-form input:focus, .django-form select:focus, .django-form textarea:focus { border-color: var(--border-focus); background: rgba(255,255,255,0.82); }
+        .django-form .helptext, .django-form small { font-size: 11.5px; color: var(--ink-muted); font-weight: 300; }
+        .django-form ul.errorlist { list-style: none; padding: 0; }
+        .django-form ul.errorlist li { font-size: 12px; color: #b85450; }
+
+        .divider { height: 1px; background: var(--border); opacity: 0.6; margin: 24px 0; }
+        .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease; }
+        .btn-primary { background: var(--btn-bg); color: var(--btn-text); }
+        .btn-primary:hover { background: #2e2e2c; transform: translateY(-1px); }
+        .btn-ghost { background: rgba(255,255,255,0.5); color: var(--ink-soft); border: 1px solid rgba(255,255,255,0.8); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.72); transform: translateY(-1px); }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 460px) {
+            .form-card { padding: 26px 20px 24px; }
+            .form-footer { flex-direction: column-reverse; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="header">
+        <span class="brand-name">BT Tech LTD</span>
+        <h1 class="page-title">Edit <em>Category</em></h1>
+    </div>
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="django-form">{{ form.as_p }}</div>
+            <div class="divider"></div>
+            <div class="form-footer">
+                <a href="{% url 'category-list' %}" class="btn btn-ghost">
+                    <i class="ti ti-arrow-left" aria-hidden="true"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-check" aria-hidden="true"></i>
+                    Update Category
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

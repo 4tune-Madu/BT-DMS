@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --cream: #f5f3ef; --ink: #111110; --ink-soft: #3a3a38; --ink-muted: #7a7a76;
+            --border: #e2dfd8; --btn-bg: #111110; --btn-text: #faf9f6;
+            --glass-bg: rgba(255,255,255,0.42); --glass-border: rgba(255,255,255,0.75);
+        }
+        html, body { min-height: 100%; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+        body::after { content: ''; position: fixed; top: -10%; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+        .page { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 52px 32px 80px; }
+
+        .topbar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 44px; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+        .brand-name { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 300; font-style: italic; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+        .page-title { font-family: 'Fraunces', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 300; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
+        .page-title em { font-style: italic; color: var(--ink-muted); }
+
+        .section-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
+        .section-label { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+        .staff-count { font-size: 12px; color: var(--ink-muted); font-weight: 300; }
+
+        /* Staff rows */
+        .staff-list { display: flex; flex-direction: column; gap: 10px; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+
+        .staff-row {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px; padding: 16px 22px;
+            display: grid; grid-template-columns: auto 1fr auto auto auto;
+            align-items: center; gap: 18px;
+            transition: background 0.2s, transform 0.2s, border-color 0.2s;
+        }
+
+        .staff-row:hover { background: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.9); transform: translateY(-2px); }
+
+        .staff-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.65); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .staff-avatar i { font-size: 17px; color: var(--ink-muted); }
+
+        .staff-info { min-width: 0; }
+        .staff-email { font-size: 14px; font-weight: 400; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .staff-dept { font-size: 12px; color: var(--ink-muted); font-weight: 300; margin-top: 2px; }
+
+        /* Status badge */
+        .status-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 100px; padding: 4px 11px; font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+        .status-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+        .status-active { background: rgba(232,246,232,0.85); color: #3a6e3a; }
+        .status-active .status-dot { background: #5a9a5a; }
+        .status-inactive { background: rgba(240,240,238,0.85); color: #5a5a58; }
+        .status-inactive .status-dot { background: #9a9a96; }
+
+        /* Action buttons */
+        .actions { display: flex; align-items: center; gap: 7px; }
+        .btn-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-decoration: none; border: none; cursor: pointer; transition: all 0.18s ease; }
+        .btn-edit { background: rgba(255,255,255,0.6); border: 1px solid var(--border); color: var(--ink-muted); }
+        .btn-edit:hover { background: rgba(255,255,255,0.9); color: var(--ink-soft); transform: translateY(-1px); }
+        .btn-delete { background: rgba(252,235,232,0.6); border: 1px solid rgba(210,160,150,0.4); color: #b85450; }
+        .btn-delete:hover { background: rgba(252,235,232,0.9); transform: translateY(-1px); }
+        .btn-icon i { font-size: 15px; }
+
+        /* Empty */
+        .empty-state { text-align: center; padding: 64px 24px; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+        .empty-icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .empty-icon i { font-size: 22px; color: var(--ink-muted); }
+        .empty-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 300; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 7px; }
+        .empty-sub { font-size: 13px; color: var(--ink-muted); font-weight: 300; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 620px) {
+            .page { padding: 36px 18px 60px; }
+            .topbar { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .staff-row { grid-template-columns: auto 1fr auto; }
+            .staff-row .status-badge { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <div>
+            <span class="brand-name">BT Tech LTD</span>
+            <h1 class="page-title">Staff <em>Management</em></h1>
+        </div>
+    </div>
+
+    {% if staff %}
+
+        <div class="section-row">
+            <span class="section-label">All staff</span>
+            <span class="staff-count">{{ staff|length }} members</span>
+        </div>
+
+        <div class="staff-list">
+            {% for user in staff %}
+            <div class="staff-row">
+
+                <div class="staff-avatar">
+                    <i class="ti ti-user" aria-hidden="true"></i>
+                </div>
+
+                <div class="staff-info">
+                    <p class="staff-email">{{ user.email }}</p>
+                    <p class="staff-dept">{{ user.department|default:"No department assigned" }}</p>
+                </div>
+
+                <span class="status-badge {% if user.is_active %}status-active{% else %}status-inactive{% endif %}">
+                    <span class="status-dot"></span>
+                    {% if user.is_active %}Active{% else %}Inactive{% endif %}
+                </span>
+
+                <div class="actions">
+                    <a href="{% url 'update-staff' user.id %}" class="btn-icon btn-edit" title="Edit">
+                        <i class="ti ti-pencil" aria-hidden="true"></i>
+                    </a>
+                    <a href="{% url 'delete-staff' user.id %}" class="btn-icon btn-delete" title="Delete">
+                        <i class="ti ti-trash" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="ti ti-users" aria-hidden="true"></i>
+            </div>
+            <p class="empty-title">No staff found</p>
+            <p class="empty-sub">Staff members will appear here once they register.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+</body>
+</html>

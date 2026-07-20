@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Company Data Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #f5f3ef;
+            --white: #ffffff;
+            --ink: #111110;
+            --ink-soft: #3a3a38;
+            --ink-muted: #7a7a76;
+            --border: #e2dfd8;
+            --btn-bg: #111110;
+            --btn-text: #faf9f6;
+        }
+
+        html, body {
+            height: 100%;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background radial glow for glassmorphism context */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 600px;
+            background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 24px 80px;
+        }
+
+        /* Pill badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 100px;
+            padding: 6px 14px 6px 10px;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--ink-muted);
+            letter-spacing: 0.02em;
+            margin-bottom: 36px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.1s forwards;
+        }
+        .badge-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #5a8a5a;
+        }
+
+        /* Headline */
+        .headline {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.2rem, 5.5vw, 4rem);
+            font-weight: 300;
+            line-height: 1.1;
+            text-align: center;
+            color: var(--ink);
+            max-width: 680px;
+            letter-spacing: -0.03em;
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.2s forwards;
+        }
+
+        .headline-company-name {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.5rem, 2vw, 3rem);
+            font-weight: 200;
+            line-height: 1.1;
+            text-align: center;
+            max-width: 680px;
+            letter-spacing: -0.03em;
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.2s forwards;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .headline em {
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .sub {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--ink-muted);
+            text-align: center;
+            max-width: 440px;
+            line-height: 1.7;
+            margin-bottom: 56px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.3s forwards;
+        }
+
+        /* ── Feature grid ── */
+        .features {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 840px;
+            margin-bottom: 52px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.45s forwards;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 18px;
+            padding: 26px 16px 22px;
+            width: 148px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 13px;
+            text-align: center;
+            transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+            cursor: default;
+        }
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.62);
+            border-color: rgba(255, 255, 255, 0.92);
+            transform: translateY(-4px);
+        }
+
+        /* Pentagon icon */
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .feature-icon svg.penta {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+        .feature-icon i {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            color: var(--ink-soft);
+        }
+
+        .feature-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.4;
+            letter-spacing: 0.01em;
+        }
+
+        .feature-desc {
+            font-size: 11px;
+            color: var(--ink-muted);
+            font-weight: 300;
+            line-height: 1.55;
+            margin-top: -4px;
+        }
+
+        /* ── CTA row ── */
+        .cta-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.6s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+        .btn-primary:hover {
+            background: #2e2e2c;
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.5);
+            color: var(--ink);
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.72);
+            transform: translateY(-1px);
+        }
+
+        /* ── Authenticated state ── */
+        .auth-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.5s forwards;
+        }
+
+        .user-card {
+            background: rgba(255,255,255,0.42);
+            border: 1px solid rgba(255,255,255,0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 28px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 300px;
+        }
+
+        .avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 6px;
+        }
+        .avatar i {
+            font-size: 20px;
+            color: var(--ink-muted);
+        }
+
+        .welcome-label {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--ink-muted);
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .user-email {
+            font-family: 'Fraunces', serif;
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        .auth-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .features { gap: 8px; }
+            .feature-card { width: 132px; padding: 20px 12px; }
+            .cta-row, .auth-actions { flex-direction: column; width: 100%; }
+            .btn { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+
+    <div class="badge">
+        <span class="badge-dot"></span>
+        Internal Platform &middot; v1.0
+    </div>
+
+    <h1 class="headline">
+        Company Data<br><em>Management System</em>
+    </h1>
+     <h1 class="headline-company-name">
+        BT Tech LTD
+     </h1>    
+
+    <p class="sub">
+        Centralise, automate, and oversee your organisation's data from HR onboarding to finance operations, all in one place.
+    </p>
+
+    <!-- Pentagon SVG template (reused inline per card) -->
+    <!-- Points for a regular pentagon centred in 52×52 viewBox -->
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg class="penta" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="26,3 50,19.5 41,46.5 11,46.5 2,19.5"
+                             fill="rgba(255,255,255,0.55)" stroke="rgba(200,198,192,0.7)" stroke-width="1"/>
+                </svg>
+                <i class="ti ti-database" aria-hidden="true"></i>
+            </div>
+            <span class="feature-label">Data Records</span>
+            <span class="feature-desc">Structured, searchable company data</span>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg class="penta" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="26,3 50,19.5 41,46.5 11,46.5 2,19.5"
+                             fill="rgba(255,255,255,0.55)" stroke="rgba(200,198,192,0.7)" stroke-width="1"/>
+                </svg>
+                <i class="ti ti-users" aria-hidden="true"></i>
+            </div>
+            <span class="feature-label">HR Management</span>
+            <span class="feature-desc">Staff records &amp; onboarding flows</span>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg class="penta" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="26,3 50,19.5 41,46.5 11,46.5 2,19.5"
+                             fill="rgba(255,255,255,0.55)" stroke="rgba(200,198,192,0.7)" stroke-width="1"/>
+                </svg>
+                <i class="ti ti-chart-bar" aria-hidden="true"></i>
+            </div>
+            <span class="feature-label">Analytics</span>
+            <span class="feature-desc">Real-time reports &amp; dashboards</span>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg class="penta" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="26,3 50,19.5 41,46.5 11,46.5 2,19.5"
+                             fill="rgba(255,255,255,0.55)" stroke="rgba(200,198,192,0.7)" stroke-width="1"/>
+                </svg>
+                <i class="ti ti-shield-lock" aria-hidden="true"></i>
+            </div>
+            <span class="feature-label">Access Control</span>
+            <span class="feature-desc">Role-based permissions &amp; audit logs</span>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg class="penta" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="26,3 50,19.5 41,46.5 11,46.5 2,19.5"
+                             fill="rgba(255,255,255,0.55)" stroke="rgba(200,198,192,0.7)" stroke-width="1"/>
+                </svg>
+                <i class="ti ti-settings-automation" aria-hidden="true"></i>
+            </div>
+            <span class="feature-label">Automation</span>
+            <span class="feature-desc">Scheduled tasks &amp; smart workflows</span>
+        </div>
+
+    </div>
+
+    <!-- Auth state -->
+    {% if user.is_authenticated %}
+
+        <div class="auth-panel">
+            <div class="user-card">
+                <div class="avatar">
+                    <i class="ti ti-user" aria-hidden="true"></i>
+                </div>
+                <span class="welcome-label">Welcome back</span>
+                <span class="user-email">{{ user.email }}</span>
+            </div>
+            <div class="auth-actions">
+                <a href="{% url 'dashboard' %}" class="btn btn-primary">
+                    Go to Dashboard &nbsp;&rarr;
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-secondary">
+                    Log out
+                </a>
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="cta-row">
+            <a href="{% url 'login' %}" class="btn btn-primary">
+                Log In &nbsp;&rarr;
+            </a>
+            <a href="{% url 'signup' %}" class="btn btn-secondary">
+                Create Account
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+</body>
+</html>

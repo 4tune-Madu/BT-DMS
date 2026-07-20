@@ -1,0 +1,17 @@
+<h1>Dashboard</h1>
+<p>No department assigned</p>
+
+<a href="{% url 'create-ticket' %}">
+    Create IT Ticket
+</a>
+
+<a href="{% url 'my-tickets' %}">
+    My Tickets
+</a>
+<a href="{% url 'notifications' %}">
+    🔔 Notifications
+
+    {% if notification_count %}
+        ({{ notification_count }})
+    {% endif %}
+</a>

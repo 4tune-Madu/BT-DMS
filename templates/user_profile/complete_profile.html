@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Profile — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #f5f3ef;
+            --ink: #111110;
+            --ink-soft: #3a3a38;
+            --ink-muted: #7a7a76;
+            --border: #e2dfd8;
+            --border-focus: #a8a49c;
+            --btn-bg: #111110;
+            --btn-text: #faf9f6;
+            --glass-bg: rgba(255,255,255,0.42);
+            --glass-border: rgba(255,255,255,0.75);
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: -10%; left: 50%;
+            transform: translateX(-50%);
+            width: 900px; height: 600px;
+            background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 24px 80px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.1s forwards;
+        }
+
+        .brand-name {
+            font-family: 'Fraunces', serif;
+            font-size: 13px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--ink-muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .page-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        .page-title em {
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .page-sub {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--ink-muted);
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        /* Form card */
+        .form-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 24px;
+            padding: 40px 40px 36px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.25s forwards;
+        }
+
+        /* Avatar upload area */
+        .avatar-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 32px;
+            gap: 12px;
+        }
+
+        .avatar-circle {
+            width: 72px; height: 72px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.65);
+            border: 1.5px dashed var(--border-focus);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .avatar-circle:hover { background: rgba(255,255,255,0.85); border-color: var(--ink-muted); }
+        .avatar-circle i { font-size: 24px; color: var(--ink-muted); }
+
+        .avatar-hint {
+            font-size: 12px;
+            color: var(--ink-muted);
+            font-weight: 300;
+            text-align: center;
+        }
+
+        /* Field groups */
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field label {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            background: rgba(255,255,255,0.55);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+            width: 100%;
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder { color: var(--ink-muted); }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--border-focus);
+            background: rgba(255,255,255,0.8);
+        }
+
+        .field select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a7a76' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        .field textarea { resize: vertical; min-height: 88px; line-height: 1.55; }
+
+        /* Django form errors */
+        .field .errorlist {
+            list-style: none;
+            margin-top: 4px;
+        }
+
+        .field .errorlist li {
+            font-size: 12px;
+            color: #b85450;
+            font-weight: 400;
+        }
+
+        /* Also style Django's default as_p output */
+        p { margin-bottom: 0; }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            opacity: 0.6;
+            margin-bottom: 28px;
+        }
+
+        /* Submit */
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .step-hint {
+            font-size: 12px;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .btn-primary:hover {
+            background: #2e2e2c;
+            transform: translateY(-1px);
+        }
+
+        /* Django form rendered as_p — override paragraph styling inside card */
+        .django-form p {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .django-form label {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .django-form input,
+        .django-form select,
+        .django-form textarea {
+            background: rgba(255,255,255,0.55);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+            width: 100%;
+        }
+
+        .django-form input:focus,
+        .django-form select:focus,
+        .django-form textarea:focus {
+            border-color: var(--border-focus);
+            background: rgba(255,255,255,0.8);
+        }
+
+        .django-form textarea { resize: vertical; min-height: 88px; }
+
+        .django-form .helptext,
+        .django-form small {
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        .django-form ul.errorlist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .django-form ul.errorlist li {
+            font-size: 12px;
+            color: #b85450;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 560px) {
+            .form-card { padding: 28px 22px 26px; border-radius: 20px; }
+            .field-row { grid-template-columns: 1fr; }
+            .form-footer { flex-direction: column; align-items: flex-start; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="header">
+        <span class="brand-name">BT Tech LTD</span>
+        <h1 class="page-title">Complete your <em>profile</em></h1>
+        <p class="page-sub">This helps your team recognise and reach you.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Profile photo hint (optional — works if form includes an image field) -->
+            <div class="avatar-upload">
+                <div class="avatar-circle">
+                    <i class="ti ti-camera" aria-hidden="true"></i>
+                </div>
+                <span class="avatar-hint">Upload a profile photo (optional)</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Django form rendered with styling applied via CSS -->
+            <div class="django-form">
+                {{ form.as_p }}
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-footer">
+                <span class="step-hint">All fields marked in the form are required.</span>
+                <button type="submit" class="btn btn-primary">
+                    Save Profile &nbsp;&rarr;
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+</body>
+</html>

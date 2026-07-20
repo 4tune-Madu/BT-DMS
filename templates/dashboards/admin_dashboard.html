@@ -1,0 +1,487 @@
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Dashboard — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #f5f3ef;
+            --white: #ffffff;
+            --ink: #111110;
+            --ink-soft: #3a3a38;
+            --ink-muted: #7a7a76;
+            --border: #e2dfd8;
+            --btn-bg: #111110;
+            --btn-text: #faf9f6;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 600px;
+            background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 48px 32px 80px;
+        }
+
+        /* ── Top bar ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 52px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.1s forwards;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand-name {
+            font-family: 'Fraunces', serif;
+            font-size: 13px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--ink-muted);
+            letter-spacing: 0.01em;
+        }
+
+        .page-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        .page-title em {
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 100px;
+            padding: 8px 16px 8px 10px;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--ink-soft);
+        }
+
+        .user-pill-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .user-pill-avatar i { font-size: 13px; color: var(--ink-muted); }
+
+        .badge-admin {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 100px;
+            padding: 4px 11px 4px 8px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .badge-dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #5a8a5a;
+        }
+
+        /* ── Stats row ── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 36px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.25s forwards;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 18px;
+            padding: 22px 24px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--ink-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--ink);
+            letter-spacing: -0.04em;
+            line-height: 1;
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin-top: 6px;
+            font-weight: 300;
+        }
+
+        /* ── Section label ── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        /* ── Nav grid ── */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.4s forwards;
+        }
+
+        .nav-card {
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 18px;
+            padding: 26px 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+            cursor: pointer;
+        }
+
+        .nav-card:hover {
+            background: rgba(255,255,255,0.62);
+            border-color: rgba(255,255,255,0.92);
+            transform: translateY(-3px);
+        }
+
+        .nav-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nav-icon i { font-size: 19px; color: var(--ink-soft); }
+
+        .nav-content { flex: 1; }
+
+        .nav-title {
+            font-family: 'Fraunces', serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 5px;
+        }
+
+        .nav-desc {
+            font-size: 12.5px;
+            font-weight: 300;
+            color: var(--ink-muted);
+            line-height: 1.55;
+        }
+
+        .nav-arrow {
+            font-size: 16px;
+            color: var(--ink-muted);
+            margin-top: 2px;
+            flex-shrink: 0;
+            opacity: 0;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-card:hover .nav-arrow {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        /* ── Quick actions row ── */
+        .quick-section {
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.55s forwards;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .btn-primary:hover {
+            background: #2e2e2c;
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.5);
+            color: var(--ink-soft);
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.72);
+            transform: translateY(-1px);
+        }
+
+        /* ── Divider ── */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 36px 0;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .page { padding: 32px 20px 60px; }
+            .topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .stats { grid-template-columns: 1fr; }
+            .nav-grid { grid-template-columns: 1fr; }
+            .quick-actions { flex-direction: column; }
+            .btn { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- Top bar -->
+    <div class="topbar">
+        <div class="brand">
+            <span class="brand-name">BT Tech LTD</span>
+            <h1 class="page-title">Admin <em>Dashboard</em></h1>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span class="badge-admin">
+                <span class="badge-dot"></span>
+                Super Admin
+            </span>
+            <div class="user-pill">
+                <div class="user-pill-avatar">
+                    <i class="ti ti-user" aria-hidden="true"></i>
+                </div>
+                {{ request.user.email }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <p class="stat-label">Total Staff</p>
+            <p class="stat-value">—</p>
+            <p class="stat-sub">Registered employees</p>
+        </div>
+        <div class="stat-card">
+            <p class="stat-label">Open Tickets</p>
+            <p class="stat-value">—</p>
+            <p class="stat-sub">Across all departments</p>
+        </div>
+        <div class="stat-card">
+            <p class="stat-label">Departments</p>
+            <p class="stat-value">—</p>
+            <p class="stat-sub">Active units</p>
+        </div>
+    </div>
+
+    <!-- Navigation cards -->
+    <p class="section-label">Management</p>
+    <div class="nav-grid">
+
+        <a href="{% url 'staff-list' %}" class="nav-card">
+            <div class="nav-icon">
+                <i class="ti ti-users" aria-hidden="true"></i>
+            </div>
+            <div class="nav-content">
+                <p class="nav-title">Manage Staff</p>
+                <p class="nav-desc">View, add, and edit employee records across all departments</p>
+            </div>
+            <i class="ti ti-arrow-right nav-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="#" class="nav-card">
+            <div class="nav-icon">
+                <i class="ti ti-building" aria-hidden="true"></i>
+            </div>
+            <div class="nav-content">
+                <p class="nav-title">Departments</p>
+                <p class="nav-desc">Configure organisational units, hierarchies, and team structures</p>
+            </div>
+            <i class="ti ti-arrow-right nav-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="{% url 'ticket-records' %}" class="nav-card">
+            <div class="nav-icon">
+                <i class="ti ti-ticket" aria-hidden="true"></i>
+            </div>
+            <div class="nav-content">
+                <p class="nav-title">Ticket Records</p>
+                <p class="nav-desc">Full IT ticket history and status overview across all departments</p>
+            </div>
+            <i class="ti ti-arrow-right nav-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="#" class="nav-card">
+            <div class="nav-icon">
+                <i class="ti ti-settings" aria-hidden="true"></i>
+            </div>
+            <div class="nav-content">
+                <p class="nav-title">System Settings</p>
+                <p class="nav-desc">Platform configuration, integrations, and access policies</p>
+            </div>
+            <i class="ti ti-arrow-right nav-arrow" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'profile' %}" class="nav-card">
+            <div class="nav-icon">
+                <i class="ti ti-settings" aria-hidden="true"></i>
+            </div>
+            <div class="nav-content">
+                <p class="nav-title">Profile</p>
+                <p class="nav-desc">View and manage your profile information</p>
+            </div>
+            <i class="ti ti-arrow-right nav-arrow" aria-hidden="true"></i>
+        </a>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Quick actions -->
+    <div class="quick-section">
+        <p class="section-label">Quick Actions</p>
+        <div class="quick-actions">
+            <a href="{% url 'create-ticket' %}" class="btn btn-primary">
+                <i class="ti ti-plus" aria-hidden="true"></i>
+                Create IT Ticket
+            </a>
+            <a href="{% url 'my-tickets' %}" class="btn btn-ghost">
+                <i class="ti ti-list-check" aria-hidden="true"></i>
+                My Tickets
+            </a>
+            <a href="{% url 'department-list' %}" class="btn btn-ghost">
+                <i class="ti ti-list-check" aria-hidden="true"></i>
+                Manage Departments
+            </a>
+            <a href="{% url 'all-profiles' %}" class="btn btn-ghost">
+                <i class="ti ti-list-check" aria-hidden="true"></i>
+                Staff Profiles
+            </a>
+
+
+            <a href="{% url 'notifications' %}">
+    🔔 Notifications
+
+    {% if notification_count %}
+        ({{ notification_count }})
+    {% endif %}
+</a>
+
+<a href="{% url 'create-announcement' %}">
+    📢 Create Announcement
+</a>
+<a href="{% url 'announcement-list' %}">
+    View Announcements
+</a>
+
+
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
+{% endblock %}

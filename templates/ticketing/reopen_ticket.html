@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reopen Ticket — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #f5f3ef;
+            --ink: #111110;
+            --ink-soft: #3a3a38;
+            --ink-muted: #7a7a76;
+            --border: #e2dfd8;
+            --border-focus: #a8a49c;
+            --btn-bg: #111110;
+            --btn-text: #faf9f6;
+            --glass-bg: rgba(255,255,255,0.42);
+            --glass-border: rgba(255,255,255,0.75);
+        }
+
+        html, body { min-height: 100%; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+
+        body::after {
+            content: ''; position: fixed; top: -10%; left: 50%; transform: translateX(-50%);
+            width: 900px; height: 600px;
+            background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 24px 80px; }
+
+        .header { text-align: center; margin-bottom: 36px; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+        .brand-name { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 300; font-style: italic; color: var(--ink-muted); display: block; margin-bottom: 10px; }
+        .page-title { font-family: 'Fraunces', serif; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 300; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
+        .page-title em { font-style: italic; color: var(--ink-muted); }
+
+        /* Ticket summary strip */
+        .ticket-strip {
+            width: 100%; max-width: 480px;
+            background: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px); border-radius: 14px;
+            padding: 16px 20px; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 14px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+        }
+
+        .strip-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.6); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .strip-icon i { font-size: 16px; color: var(--ink-muted); }
+        .strip-title { font-family: 'Fraunces', serif; font-size: 14.5px; font-weight: 400; color: var(--ink); letter-spacing: -0.01em; }
+        .strip-meta { font-size: 12px; color: var(--ink-muted); font-weight: 300; margin-top: 2px; }
+
+        /* Warning note */
+        .notice {
+            width: 100%; max-width: 480px;
+            display: flex; gap: 9px; align-items: flex-start;
+            background: rgba(255,248,225,0.7); border: 1px solid rgba(210,190,130,0.5);
+            border-radius: 12px; padding: 13px 16px; margin-bottom: 16px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.25s forwards;
+        }
+        .notice i { font-size: 15px; color: #a07820; margin-top: 1px; flex-shrink: 0; }
+        .notice span { font-size: 12.5px; color: #7a5c1a; font-weight: 300; line-height: 1.55; }
+
+        /* Form card */
+        .form-card {
+            width: 100%; max-width: 480px;
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-radius: 24px; padding: 36px 36px 32px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards;
+        }
+
+        .divider { height: 1px; background: var(--border); opacity: 0.6; margin: 24px 0; }
+
+        /* Django form */
+        .django-form p { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+        .django-form p:last-of-type { margin-bottom: 0; }
+        .django-form label { font-size: 11.5px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.04em; text-transform: uppercase; }
+        .django-form input[type="text"], .django-form select, .django-form textarea {
+            background: rgba(255,255,255,0.55); border: 1px solid var(--border); border-radius: 10px;
+            padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+            font-weight: 300; color: var(--ink); outline: none;
+            transition: border-color 0.2s, background 0.2s; width: 100%;
+        }
+        .django-form input:focus, .django-form select:focus, .django-form textarea:focus { border-color: var(--border-focus); background: rgba(255,255,255,0.82); }
+        .django-form textarea { resize: vertical; min-height: 96px; line-height: 1.6; }
+        .django-form .helptext, .django-form small { font-size: 11.5px; color: var(--ink-muted); font-weight: 300; }
+        .django-form ul.errorlist { list-style: none; padding: 0; }
+        .django-form ul.errorlist li { font-size: 12px; color: #b85450; }
+
+        .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease; }
+        .btn-primary { background: var(--btn-bg); color: var(--btn-text); }
+        .btn-primary:hover { background: #2e2e2c; transform: translateY(-1px); }
+        .btn-ghost { background: rgba(255,255,255,0.5); color: var(--ink-soft); border: 1px solid rgba(255,255,255,0.8); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.72); transform: translateY(-1px); }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 520px) {
+            .form-card { padding: 26px 20px 24px; }
+            .form-footer { flex-direction: column-reverse; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="header">
+        <span class="brand-name">BT Tech LTD</span>
+        <h1 class="page-title">Reopen <em>Ticket</em></h1>
+    </div>
+
+    <div class="ticket-strip">
+        <div class="strip-icon">
+            <i class="ti ti-ticket" aria-hidden="true"></i>
+        </div>
+        <div>
+            <p class="strip-title">{{ ticket.title }}</p>
+            <p class="strip-meta">{{ ticket.get_status_display }} &middot; {{ ticket.department }}</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+        <span>Only reopen this ticket if the original issue still exists or has returned. A comment explaining why is helpful.</span>
+    </div>
+
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="django-form">
+                {{ form.as_p }}
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-footer">
+                <a href="{% url 'ticket-detail' ticket.id %}" class="btn btn-ghost">
+                    <i class="ti ti-arrow-left" aria-hidden="true"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-refresh" aria-hidden="true"></i>
+                    Reopen Ticket
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

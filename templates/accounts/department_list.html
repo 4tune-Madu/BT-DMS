@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --cream: #f5f3ef; --ink: #111110; --ink-soft: #3a3a38; --ink-muted: #7a7a76;
+            --border: #e2dfd8; --btn-bg: #111110; --btn-text: #faf9f6;
+            --glass-bg: rgba(255,255,255,0.42); --glass-border: rgba(255,255,255,0.75);
+        }
+        html, body { min-height: 100%; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+        body::after { content: ''; position: fixed; top: -10%; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+        .page { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 52px 32px 80px; }
+
+        .topbar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 44px; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+        .brand-name { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 300; font-style: italic; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+        .page-title { font-family: 'Fraunces', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 300; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
+        .page-title em { font-style: italic; color: var(--ink-muted); }
+
+        .btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease; }
+        .btn-primary { background: var(--btn-bg); color: var(--btn-text); }
+        .btn-primary:hover { background: #2e2e2c; transform: translateY(-1px); }
+
+        .section-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
+        .section-label { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+        .dept-count { font-size: 12px; color: var(--ink-muted); font-weight: 300; }
+
+        /* Department rows */
+        .dept-list { display: flex; flex-direction: column; gap: 10px; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+
+        .dept-row {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px; padding: 18px 24px;
+            display: flex; align-items: center; gap: 16px;
+            transition: background 0.2s, transform 0.2s, border-color 0.2s;
+        }
+
+        .dept-row:hover { background: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.9); transform: translateY(-2px); }
+
+        .dept-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.6); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .dept-icon i { font-size: 17px; color: var(--ink-muted); }
+
+        .dept-info { flex: 1; min-width: 0; }
+        .dept-name { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 400; color: var(--ink); letter-spacing: -0.02em; }
+        .dept-slug { font-size: 12px; color: var(--ink-muted); font-weight: 300; margin-top: 2px; font-family: monospace; letter-spacing: 0.02em; }
+
+        /* Empty state */
+        .empty-state { text-align: center; padding: 64px 24px; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+        .empty-icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .empty-icon i { font-size: 22px; color: var(--ink-muted); }
+        .empty-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 300; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 7px; }
+        .empty-sub { font-size: 13px; color: var(--ink-muted); font-weight: 300; margin-bottom: 24px; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 500px) {
+            .page { padding: 36px 18px 60px; }
+            .topbar { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <div>
+            <span class="brand-name">BT Tech LTD</span>
+            <h1 class="page-title"><em>Departments</em></h1>
+        </div>
+        <a href="{% url 'create-department' %}" class="btn btn-primary">
+            <i class="ti ti-plus" aria-hidden="true"></i>
+            New Department
+        </a>
+    </div>
+
+    {% if departments %}
+
+        <div class="section-row">
+            <span class="section-label">All departments</span>
+            <span class="dept-count">{{ departments|length }} total</span>
+        </div>
+
+        <div class="dept-list">
+            {% for department in departments %}
+            <div class="dept-row">
+                <div class="dept-icon">
+                    <i class="ti ti-building" aria-hidden="true"></i>
+                </div>
+                <div class="dept-info">
+                    <p class="dept-name">{{ department.name }}</p>
+                    <p class="dept-slug">{{ department.slug }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="ti ti-building" aria-hidden="true"></i>
+            </div>
+            <p class="empty-title">No departments yet</p>
+            <p class="empty-sub">Create your first department to get started.</p>
+            <a href="{% url 'create-department' %}" class="btn btn-primary">
+                <i class="ti ti-plus" aria-hidden="true"></i>
+                Create Department
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Profile — BT Tech LTD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --cream: #f5f3ef; --ink: #111110; --ink-soft: #3a3a38; --ink-muted: #7a7a76;
+            --border: #e2dfd8; --btn-bg: #111110; --btn-text: #faf9f6;
+            --glass-bg: rgba(255,255,255,0.42); --glass-border: rgba(255,255,255,0.75);
+        }
+        html, body { min-height: 100%; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+        body::after { content: ''; position: fixed; top: -10%; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse at center, rgba(210,205,195,0.55) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+        .page { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 52px 32px 80px; }
+
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+        .brand-name { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 300; font-style: italic; color: var(--ink-muted); }
+
+        .topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+        .btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease; }
+        .btn-ghost { background: rgba(255,255,255,0.5); color: var(--ink-soft); border: 1px solid rgba(255,255,255,0.8); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.72); transform: translateY(-1px); }
+        .btn-primary { background: var(--btn-bg); color: var(--btn-text); }
+        .btn-primary:hover { background: #2e2e2c; transform: translateY(-1px); }
+
+        /* Admin badge */
+        .admin-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,248,225,0.8); border: 1px solid rgba(210,190,130,0.4); border-radius: 100px; padding: 4px 11px; font-size: 11px; font-weight: 500; color: #7a5c1a; letter-spacing: 0.04em; text-transform: uppercase; }
+        .admin-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #c8922a; }
+
+        /* Profile hero */
+        .profile-hero {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-radius: 22px; padding: 32px;
+            display: flex; align-items: center; gap: 24px;
+            margin-bottom: 16px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.15s forwards;
+        }
+
+        .profile-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.8); flex-shrink: 0; }
+        .profile-avatar-placeholder { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.6); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .profile-avatar-placeholder i { font-size: 30px; color: var(--ink-muted); }
+
+        .profile-hero-info { flex: 1; min-width: 0; }
+        .profile-name { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 300; letter-spacing: -0.03em; color: var(--ink); line-height: 1.15; margin-bottom: 4px; }
+        .profile-title-text { font-size: 13px; color: var(--ink-muted); font-weight: 300; margin-bottom: 10px; }
+        .profile-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+        .tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.6); border: 1px solid var(--border); border-radius: 100px; padding: 4px 12px; font-size: 12px; color: var(--ink-soft); font-weight: 400; }
+        .tag i { font-size: 12px; color: var(--ink-muted); }
+
+        /* Detail card */
+        .detail-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-radius: 20px; overflow: hidden;
+            opacity: 0; animation: fadeUp 0.6s ease 0.25s forwards;
+            margin-bottom: 16px;
+        }
+
+        .detail-card-header { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+        .section-label { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+        .detail-row { display: flex; align-items: flex-start; padding: 15px 24px; border-bottom: 1px solid rgba(226,223,216,0.5); gap: 16px; }
+        .detail-row:last-child { border-bottom: none; }
+
+        .detail-icon { width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,0.55); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+        .detail-icon i { font-size: 14px; color: var(--ink-muted); }
+
+        .detail-content { flex: 1; }
+        .detail-label { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+        .detail-value { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.6; }
+        .detail-value.empty { color: var(--ink-muted); font-style: italic; }
+
+        /* Bio */
+        .bio-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px); border-radius: 20px; padding: 24px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.35s forwards;
+        }
+        .bio-text { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; margin-top: 14px; }
+        .bio-empty { font-size: 13.5px; color: var(--ink-muted); font-weight: 300; font-style: italic; margin-top: 14px; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 500px) {
+            .page { padding: 36px 18px 60px; }
+            .profile-hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .topbar-actions { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+            <span class="brand-name">BT Tech LTD</span>
+            <span class="admin-badge">
+                <span class="admin-badge-dot"></span>
+                Admin View
+            </span>
+        </div>
+        <div class="topbar-actions">
+            <a href="{% url 'update-staff' staff_user.id %}" class="btn btn-primary">
+                <i class="ti ti-pencil" aria-hidden="true"></i>
+                Edit Staff
+            </a>
+            <a href="javascript:history.back()" class="btn btn-ghost">
+                <i class="ti ti-arrow-left" aria-hidden="true"></i>
+                Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="profile-hero">
+        {% if staff_user.userprofile.profile_picture %}
+            <img src="{{ staff_user.userprofile.profile_picture.url }}" alt="Profile photo" class="profile-photo">
+        {% else %}
+            <div class="profile-avatar-placeholder">
+                <i class="ti ti-user" aria-hidden="true"></i>
+            </div>
+        {% endif %}
+
+        <div class="profile-hero-info">
+            <h1 class="profile-name">{{ staff_user.userprofile.first_name }} {{ staff_user.userprofile.last_name }}</h1>
+            {% if staff_user.userprofile.job_title %}
+                <p class="profile-title-text">{{ staff_user.userprofile.job_title }}</p>
+            {% endif %}
+            <div class="profile-tags">
+                <span class="tag">
+                    <i class="ti ti-building" aria-hidden="true"></i>
+                    {{ staff_user.department|default:"No department" }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact details -->
+    <div class="detail-card">
+        <div class="detail-card-header">
+            <span class="section-label">Contact Details</span>
+        </div>
+
+        <div class="detail-row">
+            <div class="detail-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+            <div class="detail-content">
+                <p class="detail-label">Email</p>
+                <p class="detail-value">{{ staff_user.email }}</p>
+            </div>
+        </div>
+
+        <div class="detail-row">
+            <div class="detail-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+            <div class="detail-content">
+                <p class="detail-label">Phone</p>
+                <p class="detail-value {% if not staff_user.userprofile.phone_number %}empty{% endif %}">
+                    {{ staff_user.userprofile.phone_number|default:"Not provided" }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="bio-card">
+        <span class="section-label">Bio</span>
+        {% if staff_user.userprofile.bio %}
+            <p class="bio-text">{{ staff_user.userprofile.bio }}</p>
+        {% else %}
+            <p class="bio-empty">No bio added yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>

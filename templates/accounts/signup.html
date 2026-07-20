@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #0f0f0e;
+            --ink-soft: #3a3a38;
+            --ink-muted: #7a7a76;
+            --border: rgba(15,15,14,0.13);
+            --glass: rgba(255,255,255,0.52);
+            --glass-hover: rgba(255,255,255,0.72);
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'DM Sans', sans-serif;
+            background: #edeae2;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 18% 12%, rgba(215,210,196,0.8) 0%, transparent 60%),
+                radial-gradient(ellipse 55% 50% at 82% 78%, rgba(196,202,192,0.6) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 40% at 58% 28%, rgba(222,218,208,0.5) 0%, transparent 52%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+
+        .back {
+            position: fixed;
+            top: 28px; left: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--ink-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+            z-index: 10;
+        }
+        .back:hover { color: var(--ink-soft); }
+        .back i { font-size: 15px; }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 44px 40px 40px;
+            width: 100%;
+            max-width: 380px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.1s forwards;
+        }
+
+        .card-icon {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            background: rgba(15,15,14,0.06);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px;
+        }
+        .card-icon i { font-size: 20px; color: var(--ink-soft); }
+
+        .card-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.7rem;
+            font-weight: 300;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+        }
+        .card-title em { font-style: italic; color: var(--ink-soft); }
+
+        .card-sub {
+            font-size: 13.5px;
+            font-weight: 300;
+            color: var(--ink-muted);
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 11px 14px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--ink);
+            outline: none;
+            transition: background 0.2s, border-color 0.2s;
+            -webkit-appearance: none;
+        }
+        .field input::placeholder { color: var(--ink-muted); }
+        .field input:focus {
+            background: rgba(255,255,255,0.82);
+            border-color: rgba(15,15,14,0.28);
+        }
+
+        /* Divider between password fields */
+        .field-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 4px 0 16px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px;
+            background: #0f0f0e;
+            color: #faf9f6;
+            border: none;
+            border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-submit:hover {
+            background: #252523;
+            transform: translateY(-1px);
+        }
+
+        .footer-link {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--ink-muted);
+        }
+        .footer-link a {
+            color: var(--ink-soft);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(15,15,14,0.15);
+            padding-bottom: 1px;
+            transition: border-color 0.2s;
+        }
+        .footer-link a:hover { border-color: var(--ink-soft); }
+
+        .errorlist {
+            list-style: none;
+            margin-bottom: 16px;
+            padding: 10px 14px;
+            background: rgba(200,80,60,0.08);
+            border: 1px solid rgba(200,80,60,0.18);
+            border-radius: 10px;
+        }
+        .errorlist li {
+            font-size: 12.5px;
+            color: #8b3020;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<a href="{% url 'home' %}" class="back">
+    <i class="ti ti-arrow-left"></i> Home
+</a>
+
+<div class="wrapper">
+    <div class="card">
+
+        <div class="card-icon">
+            <i class="ti ti-user-plus" aria-hidden="true"></i>
+        </div>
+
+        <h1 class="card-title">Create an <em>account</em></h1>
+        <p class="card-sub">Join the platform and get started today.</p>
+
+        {% if form.non_field_errors %}
+            <ul class="errorlist">
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="{{ form.email.id_for_label }}">Email address</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <ul class="errorlist">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.password1.id_for_label }}">Password</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <ul class="errorlist">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <ul class="errorlist">{% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn-submit">Create Account &rarr;</button>
+        </form>
+
+        <p class="footer-link">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+
+    </div>
+</div>
+
+</body>
+</html>
